@@ -19,7 +19,7 @@ metadata:
 spec:
   services:
     - name: gluetun
-      image: docker.io/qmcgaw/gluetun:latest
+      image: docker.io/qmcgaw/gluetun:v3.41.4
       network: vpn
       restart_policy: always
       env:
@@ -42,6 +42,15 @@ spec:
           valueFrom:
             configMapRef: vpn-config
             key: firewall
+        # Pin to v3.41.4: newer builds try to rewrite /etc/resolv.conf,
+        # which Quartermaster mounts read-only. Disable internal DNS and
+        # use plain upstreams so gluetun skips system-wide DNS rewrites.
+        - name: DNS_SERVER
+          value: "off"
+        - name: DNS_UPSTREAM_RESOLVER_TYPE
+          value: plain
+        - name: DNS_UPSTREAM_PLAIN_ADDRESSES
+          value: "1.1.1.1:53,8.8.8.8:53"
         - name: OPENVPN_USER_SECRETFILE
           value: /run/secrets/vpn-user
         - name: OPENVPN_PASSWORD_SECRETFILE
