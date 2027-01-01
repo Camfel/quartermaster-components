@@ -59,7 +59,7 @@ spec:
           VMSCRAPE
             chmod 644 /data/scrape.yml
           fi
-          exec /victoria-metrics-prod -storageDataPath=/data -promscrape.config=/data/scrape.yml -retentionPeriod=30d -httpListenAddr=:8428
+          exec /victoria-metrics-prod -storageDataPath=/data -promscrape.config=/data/scrape.yml -retentionPeriod=30d -httpListenAddr=127.0.0.1:8428
       healthcheck:
         type: http
         path: /health
