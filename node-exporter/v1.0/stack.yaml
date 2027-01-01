@@ -28,12 +28,15 @@ spec:
         - source: /proc
           target: /host/proc
           type: bind
+          read_only: true
         - source: /sys
           target: /host/sys
           type: bind
+          read_only: true
         - source: /
           target: /host/root
           type: bind
+          read_only: true
       command:
         - /bin/node_exporter
         - --path.procfs=/host/proc
