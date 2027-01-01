@@ -9,6 +9,7 @@ spec:
       image: docker.io/authelia/authelia:latest
       restart_policy: unless-stopped
       network: internal
+      user: "999:989"
       secrets:
         - name: authelia-client-id
           secret_ref: authelia-client-id

@@ -19,7 +19,7 @@ spec:
     - name: grafana
       image: docker.io/grafana/grafana:latest
       restart_policy: unless-stopped
-      network: internal
+      network: public
       user: "472:472"
       ports:
         - host: 3000
@@ -32,7 +32,7 @@ spec:
         - name: GF_AUTH_ANONYMOUS_ENABLED
           value: "true"
         - name: GF_AUTH_ANONYMOUS_ORG_ROLE
-          value: Admin
+          value: Viewer
         - name: GF_AUTH_BASIC_ENABLED
           value: "false"
       command:
@@ -52,7 +52,7 @@ spec:
               type: prometheus
               uid: prometheus
               access: proxy
-              url: http://10.42.0.1:8428
+              url: http://127.0.0.1:8428
               isDefault: true
               editable: false
           EOF

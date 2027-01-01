@@ -40,7 +40,7 @@ spec:
         - --path.sysfs=/host/sys
         - --path.rootfs=/host/root
         - --collector.systemd
-        - --web.listen-address=:9100
+        - --web.listen-address=127.0.0.1:9100
       healthcheck:
         type: http
         path: /metrics
